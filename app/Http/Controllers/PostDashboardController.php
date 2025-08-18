@@ -80,12 +80,6 @@ class PostDashboardController extends Controller
      */
     public function destroy(Post $post)
     {
-        // $post = Post::where('slug', $post)->firstOrFail();
-        // // if($post->author_id !== Auth::user()->id){
-        //     abort(403);
-        // }
-        // $post->delete();
-        // return redirect('/dashboard')->with(['success' => 'Your Post has been Deleted Successfully!']);
         $post->delete();
         return redirect('/dashboard')->with(['success' => 'Your Post has been Deleted Successfully!']);
     }
