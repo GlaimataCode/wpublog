@@ -14,6 +14,8 @@
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- CSS Stack --}}
+    @stack('style')
 </head>
 
 <body class="font-sans antialiased">
@@ -35,6 +37,8 @@
         </main>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    {{-- JS Stack --}}
+    @stack('script')
 </body>
 
 </html>
