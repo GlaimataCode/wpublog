@@ -1,4 +1,4 @@
-@props(['href', 'current' => false, 'aria-current' => false]);
+@props(['href', 'current' => false, 'aria-current' => false])
 @php
     $ariaCurrent = false;
     if ($current) {
