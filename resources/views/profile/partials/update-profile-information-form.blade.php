@@ -29,8 +29,8 @@
         </div>
 
         <div>
-            <x-input-label for="username" :value="__('Userame')" />
-            <x-text-input id="username" name="username" type="text" class="mt-1 block w-full" :value="old('name', $user->username)"
+            <x-input-label for="username" :value="__('Username')" />
+            <x-text-input id="username" name="username" type="text" class="mt-1 block w-full" :value="old('username', $user->username)"
                 required autofocus autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('username')" />
         </div>
@@ -117,16 +117,15 @@
         FilePond.registerPlugin(FilePondPluginFileValidateSize);
 
         const inputElement = document.querySelector('#avatar');
-        const pond = FilePond.create(inputElement),
-            {
-                acceptedFileTypes: ['image/png', 'image/jpg', 'image/jpeg'],
-                maxFileSize: '5MB',
-                server: {
-                    url: '/upload',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    }
+        const pond = FilePond.create(inputElement, {
+            acceptedFileTypes: ['image/png', 'image/jpg', 'image/jpeg'],
+            maxFileSize: '5MB',
+            server: {
+                url: '/upload',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 }
-            };
+            }
+        });
     </script>
 @endpush
