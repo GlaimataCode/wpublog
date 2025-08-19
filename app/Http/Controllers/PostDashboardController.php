@@ -29,7 +29,7 @@ class PostDashboardController extends Controller
         $request->validate([
             'title' => 'required|unique:posts|min:4|max:255',
             'category_id' => 'required',
-            'body' => 'required'
+            'body' => 'required|min:50',
         ]);
 
         Post::create([

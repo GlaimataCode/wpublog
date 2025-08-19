@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\View\View;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
@@ -34,13 +35,24 @@ class ProfileController extends Controller
             $request->user()->email_verified_at = null;
         }
 
-        if ($request->hasFile('avatar')) {
+        // if ($request->hasFile('avatar')) {
+        //     if(!empty($request->user()->avatar)) {
+        //         // Delete the old avatar if it exists
+        //         Storage::disk('public')->delete($request->user()->avatar);
+        //     }
+        //    $path = $request->file('avatar')->store('img', 'public');
+        //     $validated['avatar'] = $path;
+        // }
+        if($request->avatar){
             if(!empty($request->user()->avatar)) {
                 // Delete the old avatar if it exists
                 Storage::disk('public')->delete($request->user()->avatar);
             }
-           $path = $request->file('avatar')->store('img', 'public');
-            $validated['avatar'] = $path;
+            $newFileName = Str::after($request->avatar, 'tmp/');
+
+            Storage::disk('public')->move($request->avatar, "img/$newFileName");
+
+            $validated['avatar'] = "img/$newFileName";
         }
 
         // $request->user()->save();
@@ -48,18 +60,13 @@ class ProfileController extends Controller
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
-
+//upload avatar
     public function upload(Request $request)
     {
-        if  ($request->hasFile('file')) {
-            $file = $request->file('file');
-            $path = $file->store('img', 'public');
-
-            return response()->json([
-                'success' => true,
-                'path' => Storage::url($path),
-            ]);
+           if ($request->hasFile('avatar')) {
+          $path = $request->file('avatar')->store('tmp', 'public');
         }
+        return $path;
     }
 
     /**
