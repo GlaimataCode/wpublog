@@ -42,7 +42,7 @@
                     <label for="body"
                         class=" block mb-2 text-sm font-medium text-gray-900 dark:text-white">Body</label>
                     <textarea id="body" name="body" rows="4"
-                        class="@error('body') bg-red-50 border border-red-500 text-red-900 placeholder-red-700 focus:ring-red-500 focus:border-red-500 @enderror block p-2.5 w-full text-sm text-gray-900 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                        class="hidden @error('body') bg-red-50 border border-red-500 text-red-900 placeholder-red-700 focus:ring-red-500 focus:border-red-500 @enderror block p-2.5 w-full text-sm text-gray-900 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                         placeholder="Write Post body Here...">{{ old('body') }}</textarea>
                     <!-- Create the editor container -->
                     <div id="editor"></div>
@@ -73,7 +73,7 @@
         @push('script')
             <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.min.js"></script>
             <script>
-                var quill = new Quill('#body', {
+                var quill = new Quill('#editor', {
                     theme: 'snow',
                     placeholder: 'Write Post body Here...'
                 });
@@ -88,7 +88,7 @@
                     postBody.value = content;
 
                     // Submit the form
-                    postForm.submit();
+                    this.submit();
                 });
             </script>
         @endpush
